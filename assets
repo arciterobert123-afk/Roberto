@@ -1,0 +1,31 @@
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
+
+public class LogoGenerator {
+    public static void main(String[] args) throws Exception {
+        int size = 64;
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // Background rounded box
+        g.setColor(new Color(24, 90, 219));
+        g.fillRoundRect(0, 0, size, size, 16, 16);
+
+        // Simple box/inventory mark
+        g.setColor(Color.WHITE);
+        g.setStroke(new BasicStroke(4f));
+        g.drawRect(16, 20, 32, 28);
+        g.drawLine(16, 30, 48, 30);
+
+        g.dispose();
+
+        File out = new File("assets/logo.png");
+        out.getParentFile().mkdirs();
+        ImageIO.write(img, "PNG", out);
+        System.out.println("Saved: " + out.getAbsolutePath());
+    }
+}
